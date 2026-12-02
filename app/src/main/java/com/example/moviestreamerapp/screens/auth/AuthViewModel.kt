@@ -54,6 +54,7 @@ val repository: AppRepository
                        Log.e("ugurlu","siz daxil oldunuz")
                         updateState {
                             it.copy(
+                                userUid = response.data,
                                 isSignedUp = true,
                                 loading = false,
                                 error = false
@@ -85,7 +86,8 @@ val repository: AppRepository
                             it.copy(
                                 loading = true,
                                 error = false,
-                                isLoggedIn = false
+                                isLoggedIn = false,
+                                isSignedUp = false
                             )
                         }
                     }

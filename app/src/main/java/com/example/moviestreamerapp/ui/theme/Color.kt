@@ -12,12 +12,16 @@ val Pink40 = Color(0xFF7D5260)
 val PrimaryBlack=Color(0xFF181A20)
 val PrimaryRed=Color(0xFFE21221)
 val PrimaryGray=Color(0xFF35383F)
+val Gray191=Color(0x191B21F2)
+val MainBackgroundColor=Color(0xFF111319)
 val OverlayColor=Color(0xFF0F1117)
 val OverlayColor2=Color(0xFF0B0D13)
 val OverlayColor3=Color(0xFF0B0D13)
 val PrimaryDarkGrayColor=Color(0xFF1F222A)
 val PrimaryLightGrayColor=Color(0xFF2E333D)
+val Red69=Color(0xFF690007)
 
 val LighterGray=Color(0xFF9CA3AF)
+val PurpleFF=Color(0xFFAE8783)
 
 

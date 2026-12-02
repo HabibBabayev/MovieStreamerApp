@@ -2,6 +2,7 @@ package com.example.moviestreamerapp.screens.auth
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -34,12 +35,17 @@ fun NavGraphBuilder.authNavigation(modifier: Modifier,navController: NavControll
             val viewModel: AuthViewModel= hiltViewModel()
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val context=LocalContext.current
-LaunchedEffect(state.isLoggedIn) {
+LaunchedEffect(state) {
     if (state.isLoggedIn) navController.navigate(route= NavRoutes.Home.route) {
         popUpTo(route = NavRoutes.AuthEntry.route, popUpToBuilder = { inclusive = true })
         popUpTo(route = NavRoutes.Login.route, popUpToBuilder = { inclusive = true })
         Toast.makeText(context, "successfully signed in", Toast.LENGTH_LONG).show()
-    }}
+
+    }
+    if (state.error) Toast.makeText(context, "There is no account with the name ${state.email}", Toast.LENGTH_LONG).show()
+
+
+}
             LoginScreen(modifier=modifier.padding(horizontal = 24.dp), onBackClick = {
                 navController.popBackStack()
             }, onSignUpClick ={navController.navigate(NavRoutes.SignUp.route)}, onForgotClick = {navController.navigate(
@@ -51,8 +57,7 @@ LaunchedEffect(state.isLoggedIn) {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val context=LocalContext.current
             LaunchedEffect(state.isSignedUp) {
-                if (state.isSignedUp) navController.navigate(route = NavRoutes.Login.route)
-                delay(1000)
+                if (state.isSignedUp) navController.navigate(route = NavRoutes.Profile.route)
                 Toast.makeText(context,"succesfully signed up", Toast.LENGTH_LONG).show()
             }
             SignUpScreen(modifier.padding(horizontal = 24.dp), onBackClick = {
@@ -63,7 +68,18 @@ LaunchedEffect(state.isLoggedIn) {
             ForgotPasswordScreen(modifier.padding(24.dp), onBackClick = {navController.popBackStack()},4)
         }
         composable(route= NavRoutes.Profile.route) {
-            ProfileScreen(modifier.padding(horizontal = 24.dp), onBackClick = {navController.popBackStack()})
+
+            val viewModel: ProfileViewModel=hiltViewModel()
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+
+
+            ProfileScreen(state=state,event=viewModel::onEvent,
+                modifier.padding(horizontal = 24.dp),
+                onBackClick = {navController.popBackStack()},
+                onSkipClick = {
+                navController.navigate(NavRoutes.Home.route)
+            })
         }
         composable(route = NavRoutes.NewPassword.route){
             NewPasswordScreen(modifier.padding(horizontal = 24.dp), onBackClick = {

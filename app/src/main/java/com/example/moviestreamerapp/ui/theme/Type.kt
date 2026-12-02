@@ -27,6 +27,19 @@ val notoMedium= FontFamily(
     Font(R.font.noto_medium, FontWeight.Medium))
 val notoLight= FontFamily(
     Font(R.font.noto_light, FontWeight.Light))
+
+
+val jakartaLight= FontFamily(
+    Font(R.font.jakarta_light, FontWeight.Light))
+val jakartaMedium= FontFamily(
+    Font(R.font.jakarta_medium, FontWeight.Medium))
+val jakartaBold= FontFamily(
+    Font(R.font.jakarta_bold, FontWeight.Bold))
+val jakartaSemiBold= FontFamily(
+    Font(R.font.jakarta_sans_semibold, FontWeight.SemiBold))
+val jakartaExtaBold= FontFamily(
+    Font(R.font.jakarta_extrabold, FontWeight.ExtraBold))
+
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,

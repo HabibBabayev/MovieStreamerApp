@@ -107,6 +107,7 @@ fun LoginScreen(modifier: Modifier, state: AuthUiState, event:(AuthEvent)->Unit,
         }
         PrimaryButton(PrimaryRed,"Sign in", onClick = {
             event(AuthEvent.OnSignIn)
+
         }, Modifier.fillMaxWidth())
         TextButton(onClick = { onForgotClick() }) {
             Text(

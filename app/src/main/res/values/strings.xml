@@ -22,7 +22,19 @@
     <string name="forgot_password">Forgot Password</string>
     <string name="new_password">Create New Password</string>
     <string name="profile">Fill Your Profile</string>
-///////
+////////////////////////////////////////////////////////////////////////////
+    //Main Screen
+    //Headers
+    <string name="home_header">Home</string>
+    <string name="explore_header">Explore</string>
+    <string name="details_header">Movie Details</string>
+    // Row list headers
+    <string name="top_10">Top 10 Movies This Week</string>
+    <string name="new_Movies">New Releases</string>
+
+
+
+
 
 
 

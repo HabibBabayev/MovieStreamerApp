@@ -45,6 +45,9 @@ import com.example.moviestreamerapp.customLayouts.PhoneDropDownMenuField
 import com.example.moviestreamerapp.customLayouts.PrimaryButton
 import com.example.moviestreamerapp.customLayouts.ProfilePictureSetup
 import com.example.moviestreamerapp.customLayouts.TopBar
+import com.example.moviestreamerapp.model.Genders
+import com.example.moviestreamerapp.stateEventControl.ProfileEvents
+import com.example.moviestreamerapp.stateEventControl.ProfileUiState
 import com.example.moviestreamerapp.ui.theme.AnimateChanges
 import com.example.moviestreamerapp.ui.theme.LighterGray
 import com.example.moviestreamerapp.ui.theme.PrimaryGray
@@ -55,8 +58,8 @@ import com.example.moviestreamerapp.ui.theme.authTextFieldTextStyle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileScreen(modifier: Modifier,onBackClick:()->Unit){
-    val genders=listOf("Man","Woman")
+fun ProfileScreen(state: ProfileUiState, event:(ProfileEvents)->Unit, modifier: Modifier, onBackClick:()->Unit,onSkipClick:()->Unit ){
+    val genders=listOf("Man", "Woman")
     val interactionSource = remember { MutableInteractionSource() }
     var expandMenu by remember { mutableStateOf(false) }
     val expandDp by animateDpAsState(
@@ -90,12 +93,18 @@ fun ProfileScreen(modifier: Modifier,onBackClick:()->Unit){
                     .padding(top = 24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.Top)) {
-                    CustomTextFields("it",
-                        onValueChange = {},null,null,"Full Name", KeyboardType.PersonName)
-                    CustomTextFields("it",
-                        onValueChange = {},null,null,"NickName", KeyboardType.Unspecified)
-                    CustomTextFields("it",
-                        onValueChange = {},null,R.drawable.email_icon,"Email", KeyboardType.Unspecified)
+                    CustomTextFields(state.fullName,
+                        onValueChange = {
+                            event(ProfileEvents.onNameChange(it))
+                        },null,null,"Full Name", KeyboardType.PersonName)
+                    CustomTextFields(state.nickName,
+                        onValueChange = {
+                            event(ProfileEvents.onNickNameChange(it))
+                        },null,null,"NickName", KeyboardType.Unspecified)
+                    CustomTextFields(state.email,
+                        onValueChange = {
+                            event(ProfileEvents.onEmailChange(it))
+                        },null,R.drawable.email_icon,"Email", KeyboardType.Unspecified)
                         PhoneDropDownMenuField()
 
 
@@ -135,6 +144,8 @@ fun ProfileScreen(modifier: Modifier,onBackClick:()->Unit){
                                             Text(text=it,
                                                 Modifier.fillMaxWidth()
                                                     .clickable(enabled = true, onClick = {
+
+                                                        event(ProfileEvents.onGenderChange(it))
                                                         expandMenu=!expandMenu
                                                     })
                                                     .height(58.dp),
@@ -155,8 +166,12 @@ fun ProfileScreen(modifier: Modifier,onBackClick:()->Unit){
             androidx.compose.ui.Modifier.fillMaxWidth()
                 .padding(vertical = 24.dp),
             horizontalArrangement = Arrangement.SpaceBetween) {
-            PrimaryButton(PrimaryGray,"Skip",{}, Modifier.width(172.dp))
-            PrimaryButton(PrimaryRed,"Continue",{}, Modifier.width(172.dp))
+            PrimaryButton(PrimaryGray,"Skip",{
+                onSkipClick
+            }, Modifier.width(172.dp))
+            PrimaryButton(PrimaryRed,"Continue",{
+                event(ProfileEvents.onCreateProfile)
+            }, Modifier.width(172.dp))
 
         }
         }

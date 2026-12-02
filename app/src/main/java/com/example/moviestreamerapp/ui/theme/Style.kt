@@ -24,6 +24,10 @@ fun ButtonColorStyle(): IconButtonColors{
     )
     return color
 }
+//@Composable
+//fun DefaultShadow():{
+//
+//}
 @Composable
 fun OutlinedTextFieldColors(): TextFieldColors{
     val color= TextFieldDefaults.colors(
