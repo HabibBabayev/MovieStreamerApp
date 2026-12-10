@@ -1,6 +1,7 @@
 package com.example.moviestreamerapp.screens.main
 
 import android.R.attr.fontFamily
+import android.annotation.SuppressLint
 import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -13,8 +14,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,23 +25,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.remote.creation.dsl.border
-import androidx.compose.remote.creation.dsl.fillMaxWidth
-import androidx.compose.remote.creation.dsl.random
-import androidx.compose.remote.creation.dsl.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -58,44 +48,44 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.moviestreamerapp.R
 import com.example.moviestreamerapp.customLayouts.AddListButton
+import com.example.moviestreamerapp.customLayouts.CustomButton
 import com.example.moviestreamerapp.customLayouts.MainHeader
 import com.example.moviestreamerapp.customLayouts.MovieCardItem
-import com.example.moviestreamerapp.customLayouts.PlayButton
 import com.example.moviestreamerapp.customLayouts.SeeMoreDetailsHeader
 import com.example.moviestreamerapp.general.utils.Reason
-import com.example.moviestreamerapp.model.MovieDetails
-import com.example.moviestreamerapp.stateEventControl.HomeEvent
 import com.example.moviestreamerapp.stateEventControl.HomeUiState
 import com.example.moviestreamerapp.ui.theme.MainBackgroundColor
 import com.example.moviestreamerapp.ui.theme.PrimaryRed
 import com.example.moviestreamerapp.ui.theme.PurpleFF
 import com.example.moviestreamerapp.ui.theme.jakartaBold
 import com.example.moviestreamerapp.ui.theme.jakartaMedium
-import com.example.moviestreamerapp.ui.theme.jakartaSemiBold
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlin.random.Random
 
 
+
+@SuppressLint("SuspiciousIndentation")
 @Composable
-fun HomeScreen(modifier: Modifier, innerPadding: PaddingValues, state: HomeUiState, onDetailClick:()->Unit){
+fun HomeScreen(modifier: Modifier, state: HomeUiState, onSeeNewMoviesClick:()->Unit,onSeeTopMoviesClick:()->Unit,onMovieDetailsClick:(it:Int?)->Unit){
 
 val randomMovie = remember(state.popularMovies) { state.popularMovies.randomOrNull() }
+  var randomGenre=mutableListOf<String>()
+    randomMovie?.genreIds?.forEach {genre->
+        state.genre.forEach {
+            if (it.id==genre) randomGenre.add(it.name?:"")
+        }
+
+    }
+
+
+
 var listState= rememberLazyListState()
     val headerShow by remember {
         derivedStateOf {
@@ -105,7 +95,7 @@ var listState= rememberLazyListState()
     }
 
 
-    LazyColumn(state = listState,modifier = Modifier.fillMaxWidth(), contentPadding = innerPadding,
+    LazyColumn(state = listState,modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
        ) {
 
@@ -127,8 +117,9 @@ var listState= rememberLazyListState()
                             MainHeader(modifier = Modifier.height(80.dp),
                                 mainIcon = R.drawable.vector_right_icon,
                                 {},
+                                {},
                                 stringResource(R.string.home_header),
-                                reason = Reason.Sharing)
+                                reason = Reason.Search)
                         }
                     }
                 }
@@ -152,7 +143,7 @@ var listState= rememberLazyListState()
                                         offset = DpOffset(x=(0).dp,y=(0).dp)
                                     )
                                 ),
-                                color = PrimaryRed,
+                                color = MaterialTheme.colorScheme.primary,
                                 fontFamily = jakartaBold,
                                 fontSize =28.sp
                             )
@@ -203,19 +194,32 @@ if (randomMovie !=null){
                 color = Color.White,
                 fontSize = 24.sp,
                 fontFamily = jakartaBold)
-            Text(text ="",
-                color = PurpleFF,
-                fontSize = 12.sp,
-                fontFamily = jakartaMedium,
+            Row(horizontalArrangement = Arrangement.Center) {
+                randomGenre.forEachIndexed { index, string ->
+                    if (randomGenre.size-1==index){
+                        Text(text =string,
+                            color = PurpleFF,
+                            fontSize = 12.sp,
+                            fontFamily = jakartaMedium,
 
-            )
+                            )
+                    } else   Text(text ="$string, ",
+                        color = PurpleFF,
+                        fontSize = 12.sp,
+                        fontFamily = jakartaMedium,
+
+                        )
+
+                }
+            }
+
 
 
         }
 
         Row(Modifier,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            PlayButton({})
+            CustomButton(Modifier,containerColor=PrimaryRed, onPlayClick = {}, contentColor = Color.White, verticalPadding = 14.dp, horizontalPadding = 24.dp, title ="Play", icon = R.drawable.play_icon)
             AddListButton {  }
         }
     }
@@ -224,7 +228,7 @@ if (randomMovie !=null){
         }
         item {
             Spacer(Modifier.height(16.dp))
-                    SeeMoreDetailsHeader(modifier=  Modifier.fillMaxWidth(),text = R.string.top_10, onMovieDetailsClick = {onDetailClick()})
+                    SeeMoreDetailsHeader(modifier=  Modifier.fillMaxWidth(),text = R.string.top_10, onMovieDetailsClick = {onSeeTopMoviesClick()})
                 }
         item {
             LazyRow(
@@ -235,7 +239,7 @@ if (randomMovie !=null){
                 items(state.popularMovies.sortedByDescending {
                     it.voteAverage
                 }.take(10)) { popularMovie ->
-                    MovieCardItem(popularMovie, onMovieClick = {})
+                    MovieCardItem(popularMovie, onMovieClick = {onMovieDetailsClick(it)}, index = null,listLogo = null)
 
                 }
 
@@ -245,7 +249,7 @@ item {
         SeeMoreDetailsHeader(
             modifier = Modifier.fillMaxWidth(),
             text = R.string.new_Movies,
-            onMovieDetailsClick = { onDetailClick() })
+            onMovieDetailsClick = { onSeeNewMoviesClick() })
 
 }
         item {
@@ -254,7 +258,8 @@ item {
                 ){
                     items(state.newReleasedMovies)
                     {newMovies->
-                        MovieCardItem(newMovies, onMovieClick = {})
+                        MovieCardItem(newMovies, onMovieClick = {
+                            onMovieDetailsClick(it)},index = null,listLogo = null)
 
                     }
                 }

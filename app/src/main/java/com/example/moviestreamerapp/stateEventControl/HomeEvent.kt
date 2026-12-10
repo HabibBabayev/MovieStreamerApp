@@ -6,4 +6,5 @@ sealed class HomeEvent {
     data object GetTopRatedMovies: HomeEvent()
     data object GetGenres: HomeEvent()
 
+
 }

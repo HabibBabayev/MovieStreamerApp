@@ -1,0 +1,24 @@
+<!--
+  ~ Copyright (C) 2026 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="19dp"
+    android:height="15dp"
+    android:viewportWidth="19"
+    android:viewportHeight="15">
+  <path
+      android:pathData="M9.167,7.333V7.333V7.333V7.333V7.333V7.333V7.333V7.333V7.333V7.333V7.333V7.333V7.333ZM16.5,14.667H11.917C11.917,14.361 11.905,14.056 11.882,13.75C11.859,13.444 11.825,13.139 11.779,12.833H16.5V12.833V12.833V1.833V1.833V1.833H1.833V1.833V1.833V2.887C1.528,2.842 1.222,2.807 0.917,2.784C0.611,2.761 0.306,2.75 -0,2.75V1.833C-0,1.329 0.18,0.897 0.539,0.538C0.898,0.179 1.329,-0 1.833,-0H16.5C17.004,-0 17.436,0.179 17.795,0.538C18.154,0.897 18.333,1.329 18.333,1.833V12.833C18.333,13.337 18.154,13.769 17.795,14.128C17.436,14.487 17.004,14.667 16.5,14.667ZM-0,14.667V11.917C0.764,11.917 1.413,12.184 1.948,12.719C2.483,13.253 2.75,13.903 2.75,14.667H-0ZM4.583,14.667C4.583,13.399 4.136,12.318 3.243,11.424C2.349,10.53 1.268,10.083 -0,10.083V8.25C1.787,8.25 3.304,8.872 4.549,10.118C5.794,11.363 6.417,12.879 6.417,14.667H4.583ZM8.25,14.667C8.25,13.521 8.032,12.448 7.597,11.447C7.161,10.446 6.573,9.575 5.832,8.834C5.091,8.093 4.22,7.505 3.22,7.07C2.219,6.634 1.146,6.417 -0,6.417V4.583C1.39,4.583 2.697,4.847 3.919,5.374C5.141,5.901 6.21,6.623 7.127,7.54C8.044,8.456 8.766,9.526 9.293,10.748C9.82,11.97 10.083,13.276 10.083,14.667H8.25Z"
+      android:fillColor="#E2E2EA"/>
+</vector>

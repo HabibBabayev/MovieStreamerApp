@@ -21,7 +21,7 @@ fun NavGraph(modifier: Modifier,navController: NavHostController){
 
         rootNavigation(Modifier,navController=navController)
         authNavigation(modifier=modifier,navController=navController)
-        mainNavigation(modifier=modifier,navController=navController)
+        mainNavigation(modifier=modifier.padding(horizontal = 24.dp),navController=navController)
 
 
     }

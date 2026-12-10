@@ -16,12 +16,19 @@ import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.moviestreamerapp.customLayouts.NavBarScreen
+import com.example.moviestreamerapp.navigation.Graph
 import com.example.moviestreamerapp.navigation.NavGraph
 import com.example.moviestreamerapp.screens.root.IntroScreen
+import com.example.moviestreamerapp.ui.theme.MainBackgroundColor
 import com.example.moviestreamerapp.ui.theme.MovieStreamerAppTheme
 import com.example.moviestreamerapp.ui.theme.PrimaryBlack
 import com.google.firebase.Firebase
@@ -41,11 +48,18 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             val navController= rememberNavController()
+            val scrollBehavior= BottomAppBarDefaults.exitAlwaysScrollBehavior()
+            val backStackEntry by navController.currentBackStackEntryAsState()
+            //gets
+            val bottomBarState=backStackEntry?.destination?.hierarchy?.any{it.route==Graph.main}
+
             MovieStreamerAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize(),
-                    containerColor = PrimaryBlack
+                Scaffold(modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+                    bottomBar = {
+                        if (bottomBarState?:false) NavBarScreen(modifier=Modifier,scrollBehavior=scrollBehavior,navController=navController)},
+                    containerColor = MainBackgroundColor
                     ) { innerPadding ->
-                    val scrollBehavior= BottomAppBarDefaults.exitAlwaysScrollBehavior()
+
                     NavGraph(modifier = Modifier.padding(innerPadding)
                         ,navController=navController)
                 }

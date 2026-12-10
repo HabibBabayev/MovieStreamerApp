@@ -18,7 +18,7 @@ private val LightColorScheme = lightColorScheme(
     primary = PrimaryRed,
     secondary = PrimaryDarkGrayColor,
     tertiary = LighterGray,
-    background = PrimaryBlack,
+    background = MainBackgroundColor,
     surface = Color.White
 
     /* Other default colors to override

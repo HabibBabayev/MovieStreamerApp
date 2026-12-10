@@ -12,6 +12,7 @@ data class HomeUiState(
     val genre: List<Genre> =emptyList(),
     val loading:Boolean=false,
     val error:Boolean=false,
-    val success: Boolean=false
+    val success: Boolean=false,
+
 
 )

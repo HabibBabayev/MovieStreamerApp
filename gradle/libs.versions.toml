@@ -7,11 +7,11 @@ espressoCore = "3.7.0"
 lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
 kotlin = "2.4.21"
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 ksp-version = "2.3.10"
-uiTextGoogleFonts = "1.13.0"
-animationCore = "1.13.0"
-remoteCreationCore = "1.0.0-alpha24"
+uiTextGoogleFonts = "1.13.1"
+animationCore = "1.13.1"
+remoteCreationCore = "1.0.0-alpha25"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }

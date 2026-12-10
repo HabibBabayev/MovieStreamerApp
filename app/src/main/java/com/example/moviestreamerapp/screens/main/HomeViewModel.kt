@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.example.moviestreamerapp.general.BaseViewModel
 import com.example.moviestreamerapp.general.Resource
+import com.example.moviestreamerapp.model.Genre
 import com.example.moviestreamerapp.repository.MovieRepository
 import com.example.moviestreamerapp.stateEventControl.HomeEvent
 import com.example.moviestreamerapp.stateEventControl.HomeUiState
@@ -40,17 +41,17 @@ class HomeViewModel @Inject constructor(
 
     private fun getGenres(){
         viewModelScope.launch {
-            repository.getGenres().collect { genre->
+            repository.getMovieGenres().collect { genre->
                 when(genre){
                     is Resource.Loading->{
                         updateState {state->
                             state.copy(
 
-
                             )
                         }
                     }
                     is Resource.Success->{
+                        Log.e("ugurlu", genre.data.toString())
                         updateState {state->
                             state.copy(
                              genre = genre.data
@@ -109,7 +110,7 @@ class HomeViewModel @Inject constructor(
     }
     private fun getNewReleasedMovies(){
         viewModelScope.launch {
-            repository.getNewReleasedMovies().collect {movies->
+            repository.getNewMovies().collect {movies->
                 when(movies){
                     is Resource.Loading->{
                         updateState{
@@ -146,7 +147,7 @@ class HomeViewModel @Inject constructor(
     }
     private fun getTopMovies(){
         viewModelScope.launch {
-            repository.getTopRatedMovies().collect {movies->
+            repository.getTopMovies().collect {movies->
                 when(movies){
                     is Resource.Loading->{
                         updateState{
